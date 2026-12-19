@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="home.pageTitle">PixShrink — Professional Photo Compressor &amp; PDF Editor</title>
+  <meta name="description" content="Free, private, browser-based photo compressor, passport photo maker, image cropper, image editor, and PDF editor. All processing runs locally on your device.">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>try{var c=document.cookie,ml=c.match(/(?:^|; )pixShrinkLanguage=(en|ta)(?:;|$)/),mt=c.match(/(?:^|; )pixShrinkTheme=(light|dark)(?:;|$)/),l=ml?decodeURIComponent(ml[1]):'en',th=mt?decodeURIComponent(mt[1]):'light';document.documentElement.lang=l;document.documentElement.setAttribute('data-theme',th);if(l==='ta')document.documentElement.classList.add('i18n-loading');}catch(e){}</script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="PixShrink Home" data-i18n-aria-label="brand.homeAria">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4"/>
+            <path d="M9 14l2-2 4 4"/>
+            <circle cx="9.5" cy="9.5" r="1.5"/>
+          </svg>
+        </span>
+        <span>PixShrink</span>
+        <span class="brand-badge" data-i18n="brand.badge">100% Local</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation" data-i18n-aria-label="nav.mainNavAria">
+        <a href="index.html" class="nav-link active" data-i18n="nav.home">Home</a>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false">
+            <span data-i18n="nav.photoTools">Photo Tools</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="pages/compressor.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </span>
+              <span>
+                <span class="dropdown-item-title" data-i18n="tools.compressor.title">Photo Compressor</span>
+                <span class="dropdown-item-desc" data-i18n="tools.compressor.shortDesc">Compress, resize &amp; convert images</span>
+              </span>
+            </a>
+            <a href="pages/passport.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1.2-2.2 3.1-3 5-3s3.8.8 5 3"/></svg>
+              </span>
+              <span>
+                <span class="dropdown-item-title" data-i18n="tools.passport.title">Passport Size Photo</span>
+                <span class="dropdown-item-desc" data-i18n="tools.passport.shortDesc">ID presets &amp; A4 print sheets</span>
+              </span>
+            </a>
+            <a href="pages/cropper.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg>
+              </span>
+              <span>
+                <span class="dropdown-item-title" data-i18n="tools.cropper.title">Image Cropper</span>
+                <span class="dropdown-item-desc" data-i18n="tools.cropper.shortDesc">Aspect ratios, zoom &amp; rotation</span>
+              </span>
+            </a>
+            <a href="pages/editor.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </span>
+              <span>
+                <span class="dropdown-item-title" data-i18n="tools.editor.title">Image Editor</span>
+                <span class="dropdown-item-desc" data-i18n="tools.editor.shortDesc">Borders, text, dates &amp; templates</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false">
+            <span data-i18n="nav.pdfTools">PDF Tools</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="pages/pdf-editor.html" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </span>
+              <span>
+                <span class="dropdown-item-title" data-i18n="tools.pdfEditor.title">PDF Editor</span>
+                <span class="dropdown-item-desc" data-i18n="tools.pdfEditor.shortDesc">Annotate, sign, reorder &amp; edit pages</span>
+              </span>
+            </a>
+            <a href="pages/pdf-editor.html#compress" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg>
+              </span>
+              <span>
+                <span class="dropdown-item-title" data-i18n="tools.pdfCompressor.title">PDF Compressor</span>
+                <span class="dropdown-item-desc" data-i18n="tools.pdfCompressor.shortDesc">Shrink PDF size with presets</span>
+              </span>
+            </a>
+            <a href="pages/pdf-editor.html#merge" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="8" y="13" width="8" height="8" rx="1"/></svg>
+              </span>
+              <span>
+                <span class="dropdown-item-title" data-i18n="tools.pdfMerger.title">PDF Merger</span>
+                <span class="dropdown-item-desc" data-i18n="tools.pdfMerger.shortDesc">Combine multiple PDFs in one</span>
+              </span>
+            </a>
+            <a href="pages/pdf-editor.html#split" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/><polyline points="8 7 4 12 8 17"/><polyline points="16 7 20 12 16 17"/></svg>
+              </span>
+              <span>
+                <span class="dropdown-item-title" data-i18n="tools.pdfSplitter.title">PDF Splitter</span>
+                <span class="dropdown-item-desc" data-i18n="tools.pdfSplitter.shortDesc">Extract pages or split ranges</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <a href="pages/about.html" class="nav-link" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switcher" data-lang-switcher role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true"><span class="lang-label-full">English</span><span class="lang-label-short">EN</span></button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme" data-i18n-aria-label="nav.themeAria"></button>
+        <button type="button" class="mobile-menu-btn" data-mobile-menu-btn aria-label="Open menu" data-i18n-aria-label="nav.openMenuAria" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" data-mobile-nav>
+      <div class="mobile-lang-row">
+        <span class="mobile-nav-label" data-i18n="nav.langLabel">Language</span>
+        <div class="lang-switcher" data-lang-switcher role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true"><span class="lang-label-full">English</span><span class="lang-label-short">EN</span></button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+        </div>
+      </div>
+      <div class="mobile-nav-group">
+        <a href="index.html" class="mobile-nav-link active" data-i18n="nav.home">Home</a>
+        <a href="pages/about.html" class="mobile-nav-link" data-i18n="nav.about">About</a>
+        <a href="pages/privacy.html" class="mobile-nav-link" data-i18n="nav.privacy">Privacy Policy</a>
+      </div>
+      <div class="mobile-nav-group">
+        <div class="mobile-nav-label" data-i18n="nav.photoTools">Photo Tools</div>
+        <a href="pages/compressor.html" class="mobile-nav-link" data-i18n="tools.compressor.title">Photo Compressor</a>
+        <a href="pages/passport.html" class="mobile-nav-link" data-i18n="tools.passport.title">Passport Size Photo</a>
+        <a href="pages/cropper.html" class="mobile-nav-link" data-i18n="tools.cropper.title">Image Cropper</a>
+        <a href="pages/editor.html" class="mobile-nav-link" data-i18n="tools.editor.title">Image Editor</a>
+      </div>
+      <div class="mobile-nav-group">
+        <div class="mobile-nav-label" data-i18n="nav.pdfTools">PDF Tools</div>
+        <a href="pages/pdf-editor.html" class="mobile-nav-link" data-i18n="tools.pdfEditor.title">PDF Editor</a>
+        <a href="pages/pdf-editor.html#compress" class="mobile-nav-link" data-i18n="tools.pdfCompressor.title">PDF Compressor</a>
+        <a href="pages/pdf-editor.html#merge" class="mobile-nav-link" data-i18n="tools.pdfMerger.title">PDF Merger</a>
+        <a href="pages/pdf-editor.html#split" class="mobile-nav-link" data-i18n="tools.pdfSplitter.title">PDF Splitter</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="home.heroPill">100% Client-Side • Zero Uploads • No Sign-Up</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n-html="home.heroTitleHtml">
+          Everything You Need to <span class="gradient-text">Edit, Compress &amp; Convert.</span>
+        </h1>
+
+        <p class="hero-sub" data-i18n="home.heroSub">
+          Powerful photo and PDF tools, completely in your browser. Simple, fast and secure.
+        </p>
+
+        <div class="hero-cta">
+          <a href="pages/compressor.html" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span data-i18n="home.ctaCompress">Compress Images</span>
+          </a>
+          <a href="pages/pdf-editor.html" class="btn btn-secondary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span data-i18n="home.ctaEditPdf">Edit PDF</span>
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <span class="hero-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="home.trust1">Files never leave your device</span>
+          </span>
+          <span class="hero-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="home.trust2">Batch ZIP downloads</span>
+          </span>
+          <span class="hero-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-success)" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="home.trust3">Instant live previews</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tools Section -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="home.toolkitKicker">Complete Toolkit</div>
+          <h2 class="section-title" data-i18n="home.toolkitTitle">All Your Photo &amp; PDF Workflows in One Place</h2>
+          <p class="section-sub" data-i18n="home.toolkitSub">Choose a dedicated workspace below. Every tool runs natively in your browser with real-time previews.</p>
+        </div>
+
+        <div class="tools-grid">
+          <a href="pages/compressor.html" class="tool-card">
+            <div class="tool-card-icon indigo">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="tools.compressor.title">Photo Compressor</h3>
+            <p class="tool-card-desc" data-i18n="home.card.compDesc">Shrink MB images into KB, hit exact target file sizes, resize, convert JPG/PNG/WEBP, and download ZIP batches.</p>
+            <span class="tool-card-link" data-i18n="home.card.compLink">Open Compressor →</span>
+          </a>
+
+          <a href="pages/passport.html" class="tool-card">
+            <div class="tool-card-icon blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1.2-2.2 3.1-3 5-3s3.8.8 5 3"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="tools.passport.title">Passport Size Photo</h3>
+            <p class="tool-card-desc" data-i18n="home.card.passDesc">Create crisp ID photographs with country size presets, zoom &amp; pan framing, background color, and A4 print sheets.</p>
+            <span class="tool-card-link" data-i18n="home.card.passLink">Create Passport Photo →</span>
+          </a>
+
+          <a href="pages/cropper.html" class="tool-card">
+            <div class="tool-card-icon purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="tools.cropper.title">Image Cropper</h3>
+            <p class="tool-card-desc" data-i18n="home.card.cropDesc">Precision interactive cropping with Free, 1:1, 4:3, 3:2, 16:9, 9:16, custom ratios, pixel controls, and rotation.</p>
+            <span class="tool-card-link" data-i18n="home.card.cropLink">Crop Image →</span>
+          </a>
+
+          <a href="pages/editor.html" class="tool-card">
+            <div class="tool-card-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="tools.editor.title">Image Editor</h3>
+            <p class="tool-card-desc" data-i18n="home.card.editDesc">Rotate, flip, add borders, custom text, dates, signatures, and 5 Photo + Info templates with full undo/redo.</p>
+            <span class="tool-card-link" data-i18n="home.card.editLink">Open Image Editor →</span>
+          </a>
+
+          <a href="pages/pdf-editor.html" class="tool-card">
+            <div class="tool-card-icon indigo">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="tools.pdfEditor.title">PDF Editor</h3>
+            <p class="tool-card-desc" data-i18n="home.card.pdfEditDesc">Add text, dates, signatures, images, drawings, highlights, shapes, reorder pages, and adjust page sizes.</p>
+            <span class="tool-card-link" data-i18n="home.card.pdfEditLink">Open PDF Editor →</span>
+          </a>
+
+          <a href="pages/pdf-editor.html#compress" class="tool-card">
+            <div class="tool-card-icon blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="tools.pdfCompressor.title">PDF Compressor</h3>
+            <p class="tool-card-desc" data-i18n="home.card.pdfCompDesc">Reduce PDF document file size with Low, Medium, and High presets while previewing compressed output locally.</p>
+            <span class="tool-card-link" data-i18n="home.card.pdfCompLink">Compress PDF →</span>
+          </a>
+
+          <a href="pages/pdf-editor.html#merge" class="tool-card">
+            <div class="tool-card-icon purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="8" y="13" width="8" height="8" rx="1"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="tools.pdfMerger.title">PDF Merger</h3>
+            <p class="tool-card-desc" data-i18n="home.card.pdfMergeDesc">Combine multiple PDF documents into a single organized file, reorder pages visually, and download instantly.</p>
+            <span class="tool-card-link" data-i18n="home.card.pdfMergeLink">Merge PDFs →</span>
+          </a>
+
+          <a href="pages/pdf-editor.html#split" class="tool-card">
+            <div class="tool-card-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/><polyline points="8 7 4 12 8 17"/><polyline points="16 7 20 12 16 17"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="tools.pdfSplitter.title">PDF Splitter</h3>
+            <p class="tool-card-desc" data-i18n="home.card.pdfSplitDesc">Extract selected pages, split by page range, or split into chunks without sending your document anywhere.</p>
+            <span class="tool-card-link" data-i18n="home.card.pdfSplitLink">Split PDF →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="section section-alt" id="recent-activity">
+      <div class="container">
+        <div data-history-dashboard data-history-limit="5">
+          <div class="history-head">
+            <div>
+              <div class="section-kicker" data-i18n="home.recentKicker">Your Workspace</div>
+              <h2 class="section-title" data-i18n="home.recentTitle">Recent Activity</h2>
+              <p class="section-sub" data-i18n="home.recentSub">Recently processed photos and PDFs, stored only on this device.</p>
+            </div>
+            <div class="history-head-actions">
+              <span class="history-count" data-history-count></span>
+              <button type="button" class="btn btn-danger btn-sm hidden" data-history-clear-btn data-i18n="hist.clearBtn">Clear History</button>
+            </div>
+          </div>
+
+          <div class="history-toolbar card" data-history-toolbar>
+            <div class="history-toolbar-row">
+              <label class="history-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+                <span class="sr-only" data-i18n="hist.searchSr">Search activities by filename</span>
+                <input type="search" class="input history-search-input" data-history-search placeholder="Search by filename…" data-i18n-placeholder="hist.searchPlaceholder">
+              </label>
+            </div>
+            <div class="history-filters chip-group" data-history-filters role="group" aria-label="Filter activities" data-i18n-aria-label="hist.filtersAria"></div>
+          </div>
+
+          <div class="history-list" data-history-list></div>
+
+          <div class="empty-state history-empty card hidden" data-history-empty>
+            <div class="empty-state-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 13.5"/></svg>
+            </div>
+            <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text); margin-bottom:6px;" data-i18n="hist.emptyTitle">No recent activity yet.</h3>
+            <p style="margin-bottom:18px;" data-i18n="hist.emptyDesc">Your processed photos and PDFs will appear here.</p>
+            <a href="pages/compressor.html" class="btn btn-primary" data-i18n="hist.startBtn">Start Processing</a>
+          </div>
+
+          <div class="empty-state history-empty card hidden" data-history-noresults>
+            <div class="empty-state-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+            </div>
+            <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text); margin-bottom:6px;" data-i18n="hist.noResultsTitle">No activities match.</h3>
+            <p style="margin-bottom:18px;" data-i18n="hist.noResultsDesc">Try a different search term or filter.</p>
+            <button type="button" class="btn btn-secondary" data-history-reset-filters data-i18n="hist.resetFilters">Clear Search &amp; Filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="home.howKicker">Simple Workflow</div>
+          <h2 class="section-title" data-i18n="home.howTitle">How PixShrink Works</h2>
+          <p class="section-sub" data-i18n="home.howSub">Four clean steps from upload to finished file—no queues, no watermarks, no server round-trips.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 class="step-title" data-i18n="home.step1Title">Upload your file</h3>
+            <p class="step-desc" data-i18n="home.step1Desc">Drag and drop images or PDF documents directly into the browser workspace.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 class="step-title" data-i18n="home.step2Title">Customize your settings</h3>
+            <p class="step-desc" data-i18n="home.step2Desc">Dial in target KB size, aspect ratio, borders, annotations, or page order.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 class="step-title" data-i18n="home.step3Title">Preview your changes</h3>
+            <p class="step-desc" data-i18n="home.step3Desc">Inspect live side-by-side comparisons, before/after sliders, and page thumbnails.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3 class="step-title" data-i18n="home.step4Title">Download your result</h3>
+            <p class="step-desc" data-i18n="home.step4Desc">Rename your output and save individual files or batch ZIP archives immediately.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker" data-i18n="home.whyKicker">Why PixShrink</div>
+          <h2 class="section-title" data-i18n="home.whyTitle">Built for Speed, Quality &amp; Privacy</h2>
+          <p class="section-sub" data-i18n="home.whySub">Engineered with modern browser APIs so sensitive photos and documents never touch external servers.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="home.feat1Title">Free browser-based tools</h3>
+            <p class="tool-card-desc" data-i18n="home.feat1Desc">Every image and PDF utility runs directly inside your web browser with zero subscription walls.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="home.feat2Title">No account required</h3>
+            <p class="tool-card-desc" data-i18n="home.feat2Desc">Open any tool and start editing immediately—no sign-ups, emails, or usage caps.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="home.feat3Title">Privacy-focused processing</h3>
+            <p class="tool-card-desc" data-i18n="home.feat3Desc">Your files remain in local browser memory and are automatically released when you clear or close.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="home.feat4Title">Easy-to-use interface</h3>
+            <p class="tool-card-desc" data-i18n="home.feat4Desc">Clean controls, sensible presets, auto compression suggestions, and undo/redo support.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="home.feat5Title">Multiple file formats</h3>
+            <p class="tool-card-desc" data-i18n="home.feat5Desc">Convert between JPG, PNG, and WEBP with transparency preservation, plus full PDF editing.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 class="tool-card-title" data-i18n="home.feat6Title">Responsive design</h3>
+            <p class="tool-card-desc" data-i18n="home.feat6Desc">Crafted for desktop monitors, laptops, tablets, and phones with light &amp; dark theme support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="4"/>
+                <path d="M9 14l2-2 4 4"/>
+                <circle cx="9.5" cy="9.5" r="1.5"/>
+              </svg>
+            </span>
+            <span>PixShrink</span>
+          </a>
+          <p class="footer-brand-desc" data-i18n="footer.desc">
+            All-in-one client-side photo compression, passport photo preparation, image editing, and PDF toolkit.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="nav.photoTools">Photo Tools</h4>
+          <ul class="footer-links">
+            <li><a href="pages/compressor.html" data-i18n="tools.compressor.title">Photo Compressor</a></li>
+            <li><a href="pages/passport.html" data-i18n="tools.passport.title">Passport Size Photo</a></li>
+            <li><a href="pages/cropper.html" data-i18n="tools.cropper.title">Image Cropper</a></li>
+            <li><a href="pages/editor.html" data-i18n="tools.editor.title">Image Editor</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="nav.pdfTools">PDF Tools</h4>
+          <ul class="footer-links">
+            <li><a href="pages/pdf-editor.html" data-i18n="tools.pdfEditor.title">PDF Editor</a></li>
+            <li><a href="pages/pdf-editor.html#compress" data-i18n="tools.pdfCompressor.title">PDF Compressor</a></li>
+            <li><a href="pages/pdf-editor.html#merge" data-i18n="tools.pdfMerger.title">PDF Merger</a></li>
+            <li><a href="pages/pdf-editor.html#split" data-i18n="tools.pdfSplitter.title">PDF Splitter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="nav.quickLinks">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="pages/about.html" data-i18n="nav.aboutUs">About Us</a></li>
+            <li><a href="pages/privacy.html" data-i18n="nav.privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">&copy; 2026 PixShrink. All processing runs locally in your browser.</span>
+        <span data-i18n="footer.builtWith">Built with HTML5 Canvas, PDF.js, pdf-lib &amp; JSZip</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="js/preferences.js"></script>
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/language.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/core/utils.js"></script>
+  <script defer src="js/core/ui.js"></script>
+  <script defer src="js/core/history.js"></script>
+  <script defer src="js/core/history-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="pdf.pageTitle">PDF Editor, Compressor, Merger &amp; Splitter — PixShrink</title>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script>try{var c=document.cookie,ml=c.match(/(?:^|; )pixShrinkLanguage=(en|ta)(?:;|$)/),mt=c.match(/(?:^|; )pixShrinkTheme=(light|dark)(?:;|$)/),l=ml?decodeURIComponent(ml[1]):'en',th=mt?decodeURIComponent(mt[1]):'light';document.documentElement.lang=l;document.documentElement.setAttribute('data-theme',th);if(l==='ta')document.documentElement.classList.add('i18n-loading');}catch(e){}</script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand" aria-label="PixShrink Home" data-i18n-aria-label="brand.homeAria">
+        <span class="brand-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 14l2-2 4 4"/><circle cx="9.5" cy="9.5" r="1.5"/></svg></span>
+        <span>PixShrink</span>
+        <span class="brand-badge" data-i18n="brand.badge">100% Local</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation" data-i18n-aria-label="nav.mainNavAria">
+        <a href="../index.html" class="nav-link" data-i18n="nav.home">Home</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false">
+            <span data-i18n="nav.photoTools">Photo Tools</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="compressor.html" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.compressor.title">Photo Compressor</span><span class="dropdown-item-desc" data-i18n="tools.compressor.shortDesc">Compress, resize &amp; convert images</span></span></a>
+            <a href="passport.html" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="3"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.passport.title">Passport Size Photo</span><span class="dropdown-item-desc" data-i18n="tools.passport.shortDesc">ID presets &amp; A4 print sheets</span></span></a>
+            <a href="cropper.html" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.cropper.title">Image Cropper</span><span class="dropdown-item-desc" data-i18n="tools.cropper.shortDesc">Aspect ratios, zoom &amp; rotation</span></span></a>
+            <a href="editor.html" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.editor.title">Image Editor</span><span class="dropdown-item-desc" data-i18n="tools.editor.shortDesc">Borders, text, dates &amp; templates</span></span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn active" aria-expanded="false">
+            <span data-i18n="nav.pdfTools">PDF Tools</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="pdf-editor.html" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.pdfEditor.title">PDF Editor</span><span class="dropdown-item-desc" data-i18n="tools.pdfEditor.shortDesc">Annotate, sign, reorder &amp; edit pages</span></span></a>
+            <a href="pdf-editor.html#compress" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.pdfCompressor.title">PDF Compressor</span><span class="dropdown-item-desc" data-i18n="tools.pdfCompressor.shortDesc">Shrink PDF size with presets</span></span></a>
+            <a href="pdf-editor.html#merge" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.pdfMerger.title">PDF Merger</span><span class="dropdown-item-desc" data-i18n="tools.pdfMerger.shortDesc">Combine multiple PDFs in one</span></span></a>
+            <a href="pdf-editor.html#split" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.pdfSplitter.title">PDF Splitter</span><span class="dropdown-item-desc" data-i18n="tools.pdfSplitter.shortDesc">Extract pages or split ranges</span></span></a>
+          </div>
+        </div>
+        <a href="about.html" class="nav-link" data-i18n="nav.about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switcher" data-lang-switcher role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true"><span class="lang-label-full">English</span><span class="lang-label-short">EN</span></button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme" data-i18n-aria-label="nav.themeAria"></button>
+        <button type="button" class="mobile-menu-btn" data-mobile-menu-btn aria-label="Open menu" data-i18n-aria-label="nav.openMenuAria" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" data-mobile-nav>
+      <div class="mobile-lang-row">
+        <span class="mobile-nav-label" data-i18n="nav.langLabel">Language</span>
+        <div class="lang-switcher" data-lang-switcher role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true"><span class="lang-label-full">English</span><span class="lang-label-short">EN</span></button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+        </div>
+      </div>
+      <div class="mobile-nav-group">
+        <a href="../index.html" class="mobile-nav-link" data-i18n="nav.home">Home</a>
+        <a href="about.html" class="mobile-nav-link" data-i18n="nav.about">About</a>
+        <a href="privacy.html" class="mobile-nav-link" data-i18n="nav.privacy">Privacy Policy</a>
+      </div>
+      <div class="mobile-nav-group">
+        <div class="mobile-nav-label" data-i18n="nav.photoTools">Photo Tools</div>
+        <a href="compressor.html" class="mobile-nav-link" data-i18n="tools.compressor.title">Photo Compressor</a>
+        <a href="passport.html" class="mobile-nav-link" data-i18n="tools.passport.title">Passport Size Photo</a>
+        <a href="cropper.html" class="mobile-nav-link" data-i18n="tools.cropper.title">Image Cropper</a>
+        <a href="editor.html" class="mobile-nav-link" data-i18n="tools.editor.title">Image Editor</a>
+      </div>
+      <div class="mobile-nav-group">
+        <div class="mobile-nav-label" data-i18n="nav.pdfTools">PDF Tools</div>
+        <a href="pdf-editor.html" class="mobile-nav-link active" data-i18n="tools.pdfEditor.title">PDF Editor</a>
+        <a href="pdf-editor.html#compress" class="mobile-nav-link" data-i18n="tools.pdfCompressor.title">PDF Compressor</a>
+        <a href="pdf-editor.html#merge" class="mobile-nav-link" data-i18n="tools.pdfMerger.title">PDF Merger</a>
+        <a href="pdf-editor.html#split" class="mobile-nav-link" data-i18n="tools.pdfSplitter.title">PDF Splitter</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="tool-header">
+    <div class="container tool-header-inner">
+      <div class="tool-title-wrap">
+        <div class="tool-icon-lg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <div>
+          <h1 class="tool-title" data-i18n="pdf.title">PDF Editor &amp; Suite</h1>
+          <p class="tool-subtitle" data-i18n="pdf.subtitle">Edit, annotate, sign, reorder, merge, split, resize pages, and compress PDFs locally.</p>
+        </div>
+      </div>
+      <div class="privacy-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-i18n="pill.localBrowser">Processed Locally in Browser</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Initial Upload Dropzone -->
+    <div id="pdfDropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload PDF files" data-i18n-aria-label="pdf.dropAria">
+      <input id="pdfFileInput" type="file" accept="application/pdf,.pdf" multiple class="sr-only">
+      <div class="dropzone-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <div class="dropzone-title" data-i18n="pdf.dropTitle">Drop one or more PDF files here or click to browse</div>
+      <div class="dropzone-sub" data-i18n="pdf.dropSub">Upload a single PDF to edit/compress/split, or drop multiple PDFs to merge them together.</div>
+      <button type="button" class="btn btn-primary" data-browse-trigger data-i18n="pdf.browseBtn">Browse PDF Files</button>
+      <div class="dropzone-formats">
+        <span class="badge" data-i18n="pdf.badgeAnnotate">Annotate &amp; Sign</span>
+        <span class="badge" data-i18n="pdf.badgeReorder">Reorder &amp; Rotate</span>
+        <span class="badge" data-i18n="pdf.badgeCompress">Compress</span>
+        <span class="badge" data-i18n="pdf.badgeMergeSplit">Merge &amp; Split</span>
+      </div>
+    </div>
+
+    <!-- Active PDF Workspace -->
+    <div id="pdfWorkspace" class="hidden" style="margin-top: 22px;">
+      <!-- Top Document Bar -->
+      <div class="card card-pad" style="margin-bottom: 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+          <div>
+            <div id="pdfDocName" style="font-weight:700; font-size:0.98rem;">document.pdf</div>
+            <div id="pdfDocMeta" class="text-muted" style="font-size:0.8rem;">0 KB • 0 pages</div>
+          </div>
+          <div class="tabs" id="pdfModeTabs">
+            <button type="button" class="tab-btn active" data-mode="edit" data-i18n="pdf.tabEdit">Edit &amp; Pages</button>
+            <button type="button" class="tab-btn" data-mode="compress" data-i18n="pdf.tabCompress">Compress PDF</button>
+            <button type="button" class="tab-btn" data-mode="merge" data-i18n="pdf.tabMerge">Merge PDFs</button>
+            <button type="button" class="tab-btn" data-mode="split" data-i18n="pdf.tabSplit">Split &amp; Extract</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <input type="text" id="pdfOutputName" class="input input-sm" style="width:170px;" value="edited-document" aria-label="Output PDF filename" data-i18n-aria-label="pdf.outputNameAria">
+          <button type="button" id="btnPdfAddMore" class="btn btn-secondary btn-sm" data-i18n="pdf.addPdf">+ Add PDF</button>
+          <button type="button" id="btnPdfDownload" class="btn btn-primary btn-sm" data-i18n="pdf.dlEdited">Download Edited PDF</button>
+          <button type="button" id="btnPdfRemoveAll" class="btn btn-danger btn-sm" data-i18n="pdf.removePdf">Remove PDF</button>
+        </div>
+      </div>
+
+      <!-- 3-Column Workspace -->
+      <div class="workspace-grid-wide">
+        <!-- Left: Page Thumbnails & Page Management -->
+        <aside class="sidebar-panel">
+          <div class="panel-section" style="padding:12px 14px;">
+            <div class="panel-heading" style="margin-bottom:8px;">
+              <span><span data-i18n="pdf.pagesLabel">Pages</span> (<span id="pdfPageCountBadge">0</span>)</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" id="btnSelectAllPages" class="btn btn-ghost btn-sm" data-i18n="common.all">All</button>
+                <button type="button" id="btnSelectNonePages" class="btn btn-ghost btn-sm" data-i18n="common.none">None</button>
+              </div>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="btnRotateSelected" class="btn btn-secondary btn-sm" title="Rotate selected pages 90°" data-i18n-title="pdf.rotateSelTitle" data-i18n="pdf.rotateSel">&#8635; Rotate</button>
+              <button type="button" id="btnExtractSelected" class="btn btn-soft btn-sm" title="Download selected pages" data-i18n-title="pdf.extractSelTitle" data-i18n="pdf.extractSel">Extract</button>
+              <button type="button" id="btnDeleteSelected" class="btn btn-danger btn-sm" title="Delete selected pages" data-i18n-title="pdf.deleteSelTitle" data-i18n="pdf.deleteSel">Delete</button>
+            </div>
+          </div>
+          <div id="pdfThumbList" class="pdf-thumb-list"></div>
+        </aside>
+
+        <!-- Center: Interactive PDF Viewer & Annotation Stage -->
+        <section class="stage-panel">
+          <!-- Annotation Toolbar -->
+          <div class="stage-toolbar" id="pdfAnnotToolbar">
+            <div class="toolbar-group" id="pdfToolButtons">
+              <button type="button" class="chip active" data-tool="select" data-i18n="pdf.tool.select">Select / Move</button>
+              <button type="button" class="chip" data-tool="text" data-i18n="pdf.tool.text">Text</button>
+              <button type="button" class="chip" data-tool="date" data-i18n="pdf.tool.date">Date</button>
+              <button type="button" class="chip" data-tool="signature" data-i18n="pdf.tool.signature">Signature</button>
+              <button type="button" class="chip" data-tool="image" data-i18n="pdf.tool.image">Image</button>
+              <button type="button" class="chip" data-tool="draw" data-i18n="pdf.tool.draw">Draw</button>
+              <button type="button" class="chip" data-tool="highlight" data-i18n="pdf.tool.highlight">Highlight</button>
+              <button type="button" class="chip" data-tool="rect" data-i18n="pdf.tool.rect">Rectangle</button>
+              <button type="button" class="chip" data-tool="circle" data-i18n="pdf.tool.circle">Circle</button>
+              <button type="button" class="chip" data-tool="line" data-i18n="pdf.tool.line">Line</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="btnPdfUndo" class="btn btn-secondary btn-sm" disabled data-i18n="common.undo">Undo</button>
+              <button type="button" id="btnPdfRedo" class="btn btn-secondary btn-sm" disabled data-i18n="common.redo">Redo</button>
+              <button type="button" id="btnDeleteAnn" class="btn btn-danger btn-sm" disabled data-i18n="pdf.deleteItem">Delete Item</button>
+            </div>
+          </div>
+
+          <!-- Page Navigation & Zoom Bar -->
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <div class="toolbar-group">
+              <button type="button" id="btnPrevPage" class="btn btn-secondary btn-sm" data-i18n="pdf.prev">&larr; Prev</button>
+              <span id="pdfPageIndicator" class="badge badge-primary">Page 1 of 1</span>
+              <button type="button" id="btnNextPage" class="btn btn-secondary btn-sm" data-i18n="pdf.next">Next &rarr;</button>
+            </div>
+            <div class="toolbar-group">
+              <span id="pdfPreviewModeBadge" class="badge hidden badge-success" data-i18n="pdf.previewCompBadge">Previewing Compressed PDF</span>
+              <button type="button" id="btnExitCompPreview" class="btn btn-ghost btn-sm hidden" data-i18n="pdf.exitCompPreview">Back to Editable View</button>
+              <button type="button" id="btnPdfZoomOut" class="btn btn-secondary btn-sm">−</button>
+              <span id="pdfZoomLabel" class="mono" style="font-size:0.82rem; min-width:44px; text-align:center;">100%</span>
+              <button type="button" id="btnPdfZoomIn" class="btn btn-secondary btn-sm">+</button>
+            </div>
+          </div>
+
+          <div class="canvas-viewport checkerboard" style="min-height:460px; max-height:660px;">
+            <div class="interactive-stage-wrap" id="pdfStageWrap">
+              <canvas id="pdfRenderCanvas"></canvas>
+              <canvas id="pdfOverlayCanvas" class="interactive-overlay-canvas"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Inspector Panel -->
+        <aside class="sidebar-panel inspector-panel">
+          <!-- Mode: Edit & Page Settings -->
+          <div id="panelModeEdit">
+            <div class="panel-section">
+              <div class="panel-heading"><span data-i18n="pdf.toolPropsHeading">Tool Properties</span></div>
+              <div id="pdfToolHint" class="alert alert-info" style="margin-bottom:12px;" data-i18n="pdf.toolHintDefault">
+                Select a tool above, then click or drag on the PDF page. Use Select / Move to reposition items.
+              </div>
+
+              <div class="control-group" id="pdfTextPropGroup">
+                <label class="control-label" for="pdfAnnText" data-i18n="pdf.textDateLabel">Text / Date Content</label>
+                <input type="text" id="pdfAnnText" class="input input-sm" value="Approved">
+              </div>
+
+              <div class="input-row">
+                <div class="control-group">
+                  <div class="control-label">
+                    <span data-i18n="common.size">Size</span>
+                    <span class="control-value" id="pdfAnnSizeLabel">16</span>
+                  </div>
+                  <input type="range" id="pdfAnnSize" class="range" min="8" max="48" value="16">
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="pdfAnnColor" data-i18n="common.color">Color</label>
+                  <input type="color" id="pdfAnnColor" class="color-swatch" value="#4f46e5">
+                </div>
+              </div>
+
+              <!-- Signature Pad Subpanel -->
+              <div id="pdfSigPanel" class="hidden" style="margin-top: 10px;">
+                <div class="control-label">
+                  <span data-i18n="pdf.drawSigLabel">Draw Signature</span>
+                  <button type="button" id="pdfSigClear" class="btn btn-ghost btn-sm" data-i18n="common.clear">Clear</button>
+                </div>
+                <canvas id="pdfSigPad" class="sig-pad" width="280" height="96"></canvas>
+                <small class="text-muted" style="display:block; margin-top:4px;" data-i18n="pdf.drawSigHint">Draw above, then click anywhere on the PDF page to stamp it.</small>
+              </div>
+
+              <!-- Image Stamp Subpanel -->
+              <div id="pdfImgPanel" class="hidden" style="margin-top: 10px;">
+                <input type="file" id="pdfStampInput" accept="image/*" class="sr-only">
+                <button type="button" id="btnPickPdfStamp" class="btn btn-secondary btn-sm" style="width:100%;" data-i18n="pdf.chooseStampBtn">Choose Image to Stamp</button>
+                <small id="pdfStampStatus" class="text-muted" style="display:block; margin-top:4px;" data-i18n="pdf.noStampYet">No image chosen yet.</small>
+              </div>
+            </div>
+
+            <!-- Page Settings -->
+            <div class="panel-section">
+              <div class="panel-heading"><span data-i18n="pdf.pageSettingsHeading">Page Settings</span></div>
+              <div class="control-group">
+                <label class="control-label" for="pdfPageSizeSelect" data-i18n="pdf.pageSizeLabel">Page Size</label>
+                <select id="pdfPageSizeSelect" class="select select-sm">
+                  <option value="original" data-i18n="pdf.sizeOriginal">Original Page Size</option>
+                  <option value="A4" data-i18n="pdf.sizeA4">A4 (210 × 297 mm)</option>
+                  <option value="A3" data-i18n="pdf.sizeA3">A3 (297 × 420 mm)</option>
+                  <option value="Letter" data-i18n="pdf.sizeLetter">Letter (8.5 × 11 in)</option>
+                  <option value="Legal" data-i18n="pdf.sizeLegal">Legal (8.5 × 14 in)</option>
+                  <option value="Custom" data-i18n="pdf.sizeCustom">Custom (mm)</option>
+                </select>
+              </div>
+
+              <div id="pdfCustomSizeRow" class="input-row hidden" style="margin-bottom: 12px;">
+                <div>
+                  <label class="control-label" for="pdfCustomWmm" data-i18n="common.widthMm">Width (mm)</label>
+                  <input type="number" id="pdfCustomWmm" class="input input-sm" min="40" max="1000" value="210">
+                </div>
+                <div>
+                  <label class="control-label" for="pdfCustomHmm" data-i18n="common.heightMm">Height (mm)</label>
+                  <input type="number" id="pdfCustomHmm" class="input input-sm" min="40" max="1000" value="297">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="pdfOrientationSelect" data-i18n="pdf.orientationLabel">Orientation</label>
+                <select id="pdfOrientationSelect" class="select select-sm">
+                  <option value="auto" data-i18n="pdf.orientAuto">Keep Original</option>
+                  <option value="portrait" data-i18n="pdf.orientPortrait">Portrait</option>
+                  <option value="landscape" data-i18n="pdf.orientLandscape">Landscape</option>
+                </select>
+              </div>
+
+              <div class="input-row">
+                <button type="button" id="btnApplyPageSettings" class="btn btn-soft btn-sm" data-i18n="pdf.applyPage">Apply Page</button>
+                <button type="button" id="btnApplyAllPageSettings" class="btn btn-secondary btn-sm" data-i18n="pdf.applyAll">Apply All</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode: Compress PDF -->
+          <div id="panelModeCompress" class="hidden">
+            <div class="panel-section">
+              <div class="panel-heading"><span data-i18n="pdf.compressHeading">PDF Compression</span></div>
+              <div class="control-group">
+                <label class="control-label" data-i18n="pdf.compressPresetLabel">Compression Preset</label>
+                <div class="chip-group" id="pdfCompressPresets">
+                  <button type="button" class="chip" data-cpreset="low" data-i18n="pdf.compLow">Low</button>
+                  <button type="button" class="chip active" data-cpreset="medium" data-i18n="pdf.compMedium">Medium</button>
+                  <button type="button" class="chip" data-cpreset="high" data-i18n="pdf.compHigh">High</button>
+                </div>
+                <small id="pdfCompPresetDesc" class="text-muted" style="display:block; margin-top:6px;" data-i18n="pdf.compDescDefault">Balanced resolution &amp; JPEG quality.</small>
+              </div>
+
+              <button type="button" id="btnRunPdfCompress" class="btn btn-primary" style="width:100%;" data-i18n="pdf.runCompress">Compress PDF Now</button>
+
+              <div id="pdfCompProgressWrap" class="hidden" style="margin-top: 12px;">
+                <div class="control-label">
+                  <span id="pdfCompProgressText" data-i18n="pdf.compressing">Compressing...</span>
+                  <span id="pdfCompProgressPct" class="control-value">0%</span>
+                </div>
+                <div class="progress-wrap"><div id="pdfCompProgressBar" class="progress-bar"></div></div>
+              </div>
+            </div>
+
+            <div id="pdfCompResultSection" class="panel-section hidden">
+              <div class="panel-heading"><span data-i18n="pdf.compResultsHeading">Compression Results</span></div>
+              <div class="stat-tile" style="margin-bottom:8px;">
+                <div class="stat-label" data-i18n="comp.statOrigSize">Original Size</div>
+                <div class="stat-value" id="pdfCompOrigSize">—</div>
+              </div>
+              <div class="stat-tile" style="margin-bottom:8px;">
+                <div class="stat-label" data-i18n="comp.statCompSize">Compressed Size</div>
+                <div class="stat-value text-primary" id="pdfCompFinalSize">—</div>
+              </div>
+              <div class="stat-tile" style="margin-bottom:12px;">
+                <div class="stat-label" data-i18n="comp.statSaved">Space Saved</div>
+                <div class="stat-value text-success" id="pdfCompSavedPct">—</div>
+              </div>
+              <p id="pdfCompNote" class="text-muted" style="font-size:0.8rem; margin-bottom:10px;"></p>
+              <button type="button" id="btnPreviewCompressedPdf" class="btn btn-secondary btn-sm" style="width:100%; margin-bottom:8px;" data-i18n="pdf.previewCompBtn">Preview Compressed PDF</button>
+              <button type="button" id="btnDownloadCompressedPdf" class="btn btn-success" style="width:100%;" data-i18n="pdf.dlCompBtn">Download Compressed PDF</button>
+            </div>
+          </div>
+
+          <!-- Mode: Merge PDFs -->
+          <div id="panelModeMerge" class="hidden">
+            <div class="panel-section">
+              <div class="panel-heading"><span data-i18n="pdf.mergeHeading">Merge Multiple PDFs</span></div>
+              <p class="text-muted" style="font-size:0.84rem; margin-bottom:12px;" data-i18n="pdf.mergeDesc">
+                Add additional PDF documents below. Their pages are appended directly into your page list on the left so you can reorder or delete pages before exporting.
+              </p>
+              <button type="button" id="btnMergeAddFiles" class="btn btn-secondary" style="width:100%; margin-bottom:12px;" data-i18n="pdf.mergeAddBtn">+ Add More PDF Files</button>
+              <div id="pdfSourcesList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
+              <button type="button" id="btnDownloadMerged" class="btn btn-primary" style="width:100%;" data-i18n="pdf.dlMerged">Download Merged PDF</button>
+            </div>
+          </div>
+
+          <!-- Mode: Split & Extract -->
+          <div id="panelModeSplit" class="hidden">
+            <div class="panel-section">
+              <div class="panel-heading"><span data-i18n="pdf.splitRangeHeading">Extract by Page Range</span></div>
+              <div class="control-group">
+                <label class="control-label" for="pdfSplitRangeInput" data-i18n="pdf.splitRangeLabel">Pages / Ranges (e.g. 1-3, 5)</label>
+                <input type="text" id="pdfSplitRangeInput" class="input input-sm" placeholder="1-2, 4">
+              </div>
+              <button type="button" id="btnDownloadRangePdf" class="btn btn-primary btn-sm" style="width:100%;" data-i18n="pdf.dlRangeBtn">Download Extracted PDF</button>
+            </div>
+
+            <div class="panel-section">
+              <div class="panel-heading"><span data-i18n="pdf.splitEveryHeading">Split Every N Pages</span></div>
+              <div class="control-group">
+                <label class="control-label" for="pdfSplitEveryN" data-i18n="pdf.splitEveryLabel">Pages per split file</label>
+                <input type="number" id="pdfSplitEveryN" class="input input-sm" min="1" value="1">
+              </div>
+              <button type="button" id="btnSplitEveryN" class="btn btn-secondary btn-sm" style="width:100%;" data-i18n="pdf.splitZipBtn">Split &amp; Download ZIP</button>
+            </div>
+
+            <div class="panel-section">
+              <div class="panel-heading"><span data-i18n="pdf.selectedBoxesHeading">Selected Checkboxes</span></div>
+              <p class="text-muted" style="font-size:0.82rem; margin-bottom:10px;" data-i18n="pdf.selectedBoxesDesc">Use checkboxes on page thumbnails on the left, then export selected pages.</p>
+              <button type="button" id="btnSplitSelectedBtn" class="btn btn-soft btn-sm" style="width:100%;" data-i18n="pdf.dlSelectedBtn">Download Selected Pages PDF</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="brand"><span class="brand-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 14l2-2 4 4"/><circle cx="9.5" cy="9.5" r="1.5"/></svg></span><span>PixShrink</span></a>
+          <p class="footer-brand-desc" data-i18n="footer.desc">All-in-one client-side photo compression, passport photo preparation, image editing, and PDF toolkit.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-i18n="nav.photoTools">Photo Tools</h4>
+          <ul class="footer-links">
+            <li><a href="compressor.html" data-i18n="tools.compressor.title">Photo Compressor</a></li>
+            <li><a href="passport.html" data-i18n="tools.passport.title">Passport Size Photo</a></li>
+            <li><a href="cropper.html" data-i18n="tools.cropper.title">Image Cropper</a></li>
+            <li><a href="editor.html" data-i18n="tools.editor.title">Image Editor</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-i18n="nav.pdfTools">PDF Tools</h4>
+          <ul class="footer-links">
+            <li><a href="pdf-editor.html" data-i18n="tools.pdfEditor.title">PDF Editor</a></li>
+            <li><a href="pdf-editor.html#compress" data-i18n="tools.pdfCompressor.title">PDF Compressor</a></li>
+            <li><a href="pdf-editor.html#merge" data-i18n="tools.pdfMerger.title">PDF Merger</a></li>
+            <li><a href="pdf-editor.html#split" data-i18n="tools.pdfSplitter.title">PDF Splitter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-i18n="nav.quickLinks">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav.aboutUs">About Us</a></li>
+            <li><a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">&copy; 2026 PixShrink. All processing runs locally in your browser.</span>
+        <span data-i18n="footer.builtWith">Built with HTML5 Canvas, PDF.js, pdf-lib &amp; JSZip</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="../vendor/pdf.min.js"></script>
+  <script defer src="../vendor/pdf-lib.min.js"></script>
+  <script defer src="../vendor/jszip.min.js"></script>
+  <script defer src="../js/preferences.js"></script>
+  <script defer src="../js/translations.js"></script>
+  <script defer src="../js/language.js"></script>
+  <script defer src="../js/theme.js"></script>
+  <script defer src="../js/core/utils.js"></script>
+  <script defer src="../js/core/ui.js"></script>
+  <script defer src="../js/core/dropzone.js"></script>
+  <script defer src="../js/core/history.js"></script>
+  <script defer src="../js/pdf/pdf-renderer.js"></script>
+  <script defer src="../js/pdf/pdf-manager.js"></script>
+  <script defer src="../js/pdf/pdf-editor.js"></script>
+  <script defer src="../js/pdf/pdf-compressor.js"></script>
+  <script defer src="../js/pages/pdf-editor-page.js"></script>
+</body>
+</html>

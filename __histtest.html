@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>histtest</title></head>
+<body>
+<pre id="out">RUNNING</pre>
+<script defer src="js/core/utils.js"></script>
+<script defer src="js/core/ui.js"></script>
+<script defer src="js/core/history.js"></script>
+<script defer src="js/core/history-ui.js"></script>
+<script defer>
+(async function () {
+  var lines = [];
+  function ok(name, cond) {
+    lines.push((cond ? 'PASS ' : 'FAIL ') + name);
+    document.getElementById('out').textContent = lines.join('\n');
+  }
+  try {
+    // 1) Syntax-parse every modified controller via fetch + Function constructor
+    var files = ['js/pages/compressor-page.js','js/pages/cropper-page.js','js/pages/editor-page.js','js/pages/passport-page.js','js/pages/pdf-editor-page.js','js/core/history.js','js/core/history-ui.js'];
+    for (var i = 0; i < files.length; i++) {
+      var txt = await (await fetch(files[i])).text();
+      var parsed = true;
+      try { new Function(txt); } catch (e) { parsed = false; lines.push('  parse error ' + files[i] + ': ' + e.message); }
+      ok('parse ' + files[i], parsed);
+    }
+
+    var H = window.PixShrink.history;
+    var UI = window.PixShrink.historyUI;
+    ok('history api exists', !!H);
+    ok('historyUI filter exists', !!(UI && UI.filterActivities));
+    H.clearAll();
+    await new Promise(function (r) { setTimeout(r, 80); });
+    ok('clearAll empties list', H.list().length === 0);
+
+    var blob = new Blob(['hello-photo'], { type: 'image/jpeg' });
+    var rec1 = await H.log({
+      kind: 'photo', toolId: 'compressor', categories: ['compression','resizing','conversion'],
+      fileName: 'cat-compressed.jpg', originalName: 'cat.png',
+      originalSize: 2048, finalSize: 512, originalFormat: 'PNG', outputFormat: 'JPG',
+      originalDims: { w: 1000, h: 800 }, finalDims: { w: 500, h: 400 }, details: '72% quality'
+    }, blob);
+    ok('log completed status', rec1.status === 'completed');
+    ok('log label defaults to filename', rec1.label === 'cat-compressed.jpg');
+    ok('log finalSize from entry', rec1.finalSize === 512);
+    ok('list has 1', H.list().length === 1);
+
+    var storedBlob = await H.getFileBlob(rec1.id);
+    var idbWorks = !!storedBlob;
+    lines.push('INFO indexeddb stored=' + idbWorks + ' hasFile=' + rec1.hasFile);
+    if (idbWorks) {
+      ok('idb blob roundtrip text', (await storedBlob.text()) === 'hello-photo');
+      ok('hasFile true when stored', rec1.hasFile === true);
+    } else {
+      ok('hasFile false when idb unavailable', rec1.hasFile === false);
+    }
+
+    var pid = H.begin({
+      kind: 'pdf', toolId: 'pdfCompress', categories: ['compression'],
+      fileName: 'doc-compressed.pdf', originalName: 'doc.pdf', originalSize: 9000,
+      originalFormat: 'PDF', outputFormat: 'PDF', pageCount: 3, details: 'Compressing…'
+    });
+    ok('begin processing', H.get(pid).status === 'processing');
+    var pdfBlob = new Blob(['%PDF-fake'], { type: 'application/pdf' });
+    var upd = await H.update(pid, { status: 'completed', finalSize: 3000, details: 'Medium • 3 pages' }, pdfBlob);
+    ok('update to completed', upd.status === 'completed' && upd.finalSize === 3000);
+
+    var failed = await H.logFailed({
+      kind: 'photo', toolId: 'cropper', categories: ['cropping'],
+      fileName: 'bad-cropped.jpg', originalName: 'bad.jpg', details: 'boom'
+    });
+    ok('logFailed status failed', failed.status === 'failed' && failed.hasFile === false);
+    ok('list has 3', H.list().length === 3);
+
+    ok('filter photos=2', UI.filterActivities(H.list(), { filter: 'photos' }).length === 2);
+    ok('filter pdfs=1', UI.filterActivities(H.list(), { filter: 'pdfs' }).length === 1);
+    ok('filter compression=2', UI.filterActivities(H.list(), { filter: 'compression' }).length === 2);
+    ok('filter conversion=1', UI.filterActivities(H.list(), { filter: 'conversion' }).length === 1);
+    ok('filter cropping=1', UI.filterActivities(H.list(), { filter: 'cropping' }).length === 1);
+    ok('search cat=1', UI.filterActivities(H.list(), { query: 'cat' }).length === 1);
+    ok('search by original name bad=1', UI.filterActivities(H.list(), { query: 'bad.jpg' }).length === 1);
+    var newest = UI.filterActivities(H.list(), { sort: 'new' });
+    var oldest = UI.filterActivities(H.list(), { sort: 'old' });
+    ok('sort newest first is last created', newest[0].id === oldest[oldest.length - 1].id);
+
+    H.rename(rec1.id, 'My Cat Photo');
+    ok('rename label', H.get(rec1.id).label === 'My Cat Photo');
+    ok('rename keeps filename', H.get(rec1.id).fileName === 'cat-compressed.jpg');
+    var raw = localStorage.getItem('pixshrink-history-v1') || '';
+    ok('localStorage persisted rename', raw.indexOf('My Cat Photo') > -1);
+    ok('localStorage has no blob data', raw.indexOf('hello-photo') === -1);
+
+    ok('resolveToolHref root', H.resolveToolHref('compressor') === 'pages/compressor.html');
+    ok('resolveToolHref pdfSplit hash', H.resolveToolHref('pdfSplit') === 'pages/pdf-editor.html#split');
+
+    ok('remove failed record', H.remove(failed.id) === true && H.list().length === 2);
+    H.clearAll();
+    await new Promise(function (r) { setTimeout(r, 120); });
+    ok('clearAll final empty', H.list().length === 0);
+    var goneBlob = await H.getFileBlob(rec1.id);
+    ok('clearAll removes stored file', goneBlob === null);
+  } catch (e) {
+    lines.push('FAIL exception: ' + (e && e.stack || e));
+  }
+  lines.push('DONE');
+  ok('finished', true);
+})();
+</script>
+</body>
+</html>

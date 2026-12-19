@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="edit.pageTitle">Image Editor — PixShrink</title>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script>try{var c=document.cookie,ml=c.match(/(?:^|; )pixShrinkLanguage=(en|ta)(?:;|$)/),mt=c.match(/(?:^|; )pixShrinkTheme=(light|dark)(?:;|$)/),l=ml?decodeURIComponent(ml[1]):'en',th=mt?decodeURIComponent(mt[1]):'light';document.documentElement.lang=l;document.documentElement.setAttribute('data-theme',th);if(l==='ta')document.documentElement.classList.add('i18n-loading');}catch(e){}</script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand" aria-label="PixShrink Home" data-i18n-aria-label="brand.homeAria">
+        <span class="brand-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 14l2-2 4 4"/><circle cx="9.5" cy="9.5" r="1.5"/></svg></span>
+        <span>PixShrink</span>
+        <span class="brand-badge" data-i18n="brand.badge">100% Local</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation" data-i18n-aria-label="nav.mainNavAria">
+        <a href="../index.html" class="nav-link" data-i18n="nav.home">Home</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn active" aria-expanded="false">
+            <span data-i18n="nav.photoTools">Photo Tools</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="compressor.html" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.compressor.title">Photo Compressor</span><span class="dropdown-item-desc" data-i18n="tools.compressor.shortDesc">Compress, resize &amp; convert images</span></span></a>
+            <a href="passport.html" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="3"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.passport.title">Passport Size Photo</span><span class="dropdown-item-desc" data-i18n="tools.passport.shortDesc">ID presets &amp; A4 print sheets</span></span></a>
+            <a href="cropper.html" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.cropper.title">Image Cropper</span><span class="dropdown-item-desc" data-i18n="tools.cropper.shortDesc">Aspect ratios, zoom &amp; rotation</span></span></a>
+            <a href="editor.html" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.editor.title">Image Editor</span><span class="dropdown-item-desc" data-i18n="tools.editor.shortDesc">Borders, text, dates &amp; templates</span></span></a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false">
+            <span data-i18n="nav.pdfTools">PDF Tools</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="pdf-editor.html" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.pdfEditor.title">PDF Editor</span><span class="dropdown-item-desc" data-i18n="tools.pdfEditor.shortDesc">Annotate, sign, reorder &amp; edit pages</span></span></a>
+            <a href="pdf-editor.html#compress" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.pdfCompressor.title">PDF Compressor</span><span class="dropdown-item-desc" data-i18n="tools.pdfCompressor.shortDesc">Shrink PDF size with presets</span></span></a>
+            <a href="pdf-editor.html#merge" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.pdfMerger.title">PDF Merger</span><span class="dropdown-item-desc" data-i18n="tools.pdfMerger.shortDesc">Combine multiple PDFs in one</span></span></a>
+            <a href="pdf-editor.html#split" class="dropdown-item"><span class="dropdown-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/></svg></span><span><span class="dropdown-item-title" data-i18n="tools.pdfSplitter.title">PDF Splitter</span><span class="dropdown-item-desc" data-i18n="tools.pdfSplitter.shortDesc">Extract pages or split ranges</span></span></a>
+          </div>
+        </div>
+        <a href="about.html" class="nav-link" data-i18n="nav.about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switcher" data-lang-switcher role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true"><span class="lang-label-full">English</span><span class="lang-label-short">EN</span></button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme" data-i18n-aria-label="nav.themeAria"></button>
+        <button type="button" class="mobile-menu-btn" data-mobile-menu-btn aria-label="Open menu" data-i18n-aria-label="nav.openMenuAria" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" data-mobile-nav>
+      <div class="mobile-lang-row">
+        <span class="mobile-nav-label" data-i18n="nav.langLabel">Language</span>
+        <div class="lang-switcher" data-lang-switcher role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true"><span class="lang-label-full">English</span><span class="lang-label-short">EN</span></button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+        </div>
+      </div>
+      <div class="mobile-nav-group">
+        <a href="../index.html" class="mobile-nav-link" data-i18n="nav.home">Home</a>
+        <a href="about.html" class="mobile-nav-link" data-i18n="nav.about">About</a>
+        <a href="privacy.html" class="mobile-nav-link" data-i18n="nav.privacy">Privacy Policy</a>
+      </div>
+      <div class="mobile-nav-group">
+        <div class="mobile-nav-label" data-i18n="nav.photoTools">Photo Tools</div>
+        <a href="compressor.html" class="mobile-nav-link" data-i18n="tools.compressor.title">Photo Compressor</a>
+        <a href="passport.html" class="mobile-nav-link" data-i18n="tools.passport.title">Passport Size Photo</a>
+        <a href="cropper.html" class="mobile-nav-link" data-i18n="tools.cropper.title">Image Cropper</a>
+        <a href="editor.html" class="mobile-nav-link active" data-i18n="tools.editor.title">Image Editor</a>
+      </div>
+      <div class="mobile-nav-group">
+        <div class="mobile-nav-label" data-i18n="nav.pdfTools">PDF Tools</div>
+        <a href="pdf-editor.html" class="mobile-nav-link" data-i18n="tools.pdfEditor.title">PDF Editor</a>
+        <a href="pdf-editor.html#compress" class="mobile-nav-link" data-i18n="tools.pdfCompressor.title">PDF Compressor</a>
+        <a href="pdf-editor.html#merge" class="mobile-nav-link" data-i18n="tools.pdfMerger.title">PDF Merger</a>
+        <a href="pdf-editor.html#split" class="mobile-nav-link" data-i18n="tools.pdfSplitter.title">PDF Splitter</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="tool-header">
+    <div class="container tool-header-inner">
+      <div class="tool-title-wrap">
+        <div class="tool-icon-lg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div>
+          <h1 class="tool-title" data-i18n="edit.title">Image Editor</h1>
+          <p class="tool-subtitle" data-i18n="edit.subtitle">Rotate, flip, style borders, overlay text/dates, and apply Photo + Name/Signature/Date templates.</p>
+        </div>
+      </div>
+      <div class="privacy-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-i18n="pill.localBrowser">Processed Locally in Browser</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="edDropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload image to edit" data-i18n-aria-label="edit.dropAria">
+      <input id="edFileInput" type="file" accept="image/*" class="sr-only">
+      <div class="dropzone-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <div class="dropzone-title" data-i18n="edit.dropTitle">Drop an image to start editing</div>
+      <div class="dropzone-sub" data-i18n="edit.dropSub">Add borders, text, dates, signatures, and structured Photo + Information layouts.</div>
+      <button type="button" class="btn btn-primary" data-browse-trigger data-i18n="edit.browseBtn">Browse Image</button>
+    </div>
+
+    <div id="edWorkspace" class="workspace-grid hidden" style="margin-top: 22px;">
+      <aside class="sidebar-panel">
+        <!-- Transform & Borders -->
+        <div class="panel-section">
+          <div class="panel-heading"><span data-i18n="edit.transformHeading">Transform &amp; Borders</span></div>
+          <div class="toolbar-group" style="margin-bottom: 12px;">
+            <button type="button" id="edRotCCW" class="btn btn-secondary btn-sm">&#8634; -90°</button>
+            <button type="button" id="edRotCW" class="btn btn-secondary btn-sm">&#8635; +90°</button>
+            <button type="button" id="edFlipH" class="btn btn-secondary btn-sm" data-i18n="edit.flipH">Flip H</button>
+            <button type="button" id="edFlipV" class="btn btn-secondary btn-sm" data-i18n="edit.flipV">Flip V</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span data-i18n="edit.borderThickness">Border Thickness</span>
+              <span class="control-value" id="edBorderLabel">0 px</span>
+            </div>
+            <input type="range" id="edBorderThickness" class="range" min="0" max="60" value="0">
+          </div>
+
+          <div class="input-row">
+            <div class="control-group">
+              <label class="control-label" for="edBorderStyle" data-i18n="edit.borderStyle">Border Style</label>
+              <select id="edBorderStyle" class="select select-sm">
+                <option value="solid" data-i18n="edit.styleSolid">Solid</option>
+                <option value="dashed" data-i18n="edit.styleDashed">Dashed</option>
+                <option value="double" data-i18n="edit.styleDouble">Double</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="edBorderColor" data-i18n="edit.borderColor">Border Color</label>
+              <input type="color" id="edBorderColor" class="color-swatch" value="#0f172a">
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo + Info Templates -->
+        <div class="panel-section">
+          <div class="panel-heading"><span data-i18n="edit.tplHeading">Photo + Info Templates</span></div>
+          <div class="control-group">
+            <label class="control-label" for="edTemplateSelect" data-i18n="edit.selectTpl">Select Template</label>
+            <select id="edTemplateSelect" class="select select-sm">
+              <option value="none" data-i18n="edit.tplNone">None (Standard Image)</option>
+              <option value="photo-name" data-i18n="edit.tplPhotoName">1. Photo + Name</option>
+              <option value="photo-signature" data-i18n="edit.tplPhotoSig">2. Photo + Signature</option>
+              <option value="photo-date" data-i18n="edit.tplPhotoDate">3. Photo + Date</option>
+              <option value="photo-name-date" data-i18n="edit.tplPhotoNameDate">4. Photo + Name + Date</option>
+              <option value="photo-signature-date" data-i18n="edit.tplPhotoSigDate">5. Photo + Signature + Date</option>
+            </select>
+          </div>
+
+          <div id="edTemplateControls" class="hidden">
+            <div class="control-group" id="edTplNameGroup">
+              <label class="control-label" for="edTplName" data-i18n="edit.fullName">Full Name</label>
+              <input type="text" id="edTplName" class="input input-sm" value="Alex Morgan">
+            </div>
+
+            <div class="control-group" id="edTplDateGroup">
+              <label class="control-label" for="edTplDate" data-i18n="common.date">Date</label>
+              <input type="date" id="edTplDate" class="input input-sm">
+            </div>
+
+            <div class="control-group hidden" id="edTplSigGroup">
+              <div class="control-label">
+                <span data-i18n="edit.sigPad">Signature Pad</span>
+                <button type="button" id="edSigClear" class="btn btn-ghost btn-sm" data-i18n="common.clear">Clear</button>
+              </div>
+              <canvas id="edSigCanvas" class="sig-pad" width="300" height="100"></canvas>
+              <div style="margin-top:6px;">
+                <input type="file" id="edSigUpload" accept="image/*" class="sr-only">
+                <button type="button" id="edSigUploadBtn" class="btn btn-secondary btn-sm" style="width:100%;" data-i18n="edit.uploadSig">Or Upload Signature Image</button>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="control-group">
+                <label class="control-label" for="edTplPhotoPos" data-i18n="edit.photoPos">Photo Position</label>
+                <select id="edTplPhotoPos" class="select select-sm">
+                  <option value="top" data-i18n="common.top">Top</option>
+                  <option value="bottom" data-i18n="common.bottom">Bottom</option>
+                  <option value="left" data-i18n="common.left">Left</option>
+                  <option value="right" data-i18n="common.right">Right</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="edTplFontStyle" data-i18n="edit.fontStyle">Font Style</label>
+                <select id="edTplFontStyle" class="select select-sm">
+                  <option value="sans" data-i18n="edit.fontSans">Sans-Serif</option>
+                  <option value="serif" data-i18n="edit.fontSerif">Serif</option>
+                  <option value="mono" data-i18n="edit.fontMono">Monospace</option>
+                  <option value="cursive" data-i18n="edit.fontCursive">Cursive</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="edit.tplFontSize">Template Font Size</span>
+                <span class="control-value" id="edTplFontLabel">28 px</span>
+              </div>
+              <input type="range" id="edTplFontSize" class="range" min="14" max="60" value="28">
+            </div>
+
+            <div class="input-row">
+              <div class="control-group">
+                <label class="control-label" for="edTplTextColor" data-i18n="edit.textColor">Text Color</label>
+                <input type="color" id="edTplTextColor" class="color-swatch" value="#0f172a">
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="edBgColor" data-i18n="edit.bgColor">Background</label>
+                <input type="color" id="edBgColor" class="color-swatch" value="#ffffff">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text / Name / Date Overlays -->
+        <div class="panel-section">
+          <div class="panel-heading"><span data-i18n="edit.overlaysHeading">Text, Name &amp; Date Overlays</span></div>
+          <div class="control-group">
+            <input type="text" id="edOverlayInput" class="input input-sm" placeholder="Enter text, name, or note..." data-i18n-placeholder="edit.overlayPlaceholder">
+          </div>
+          <div class="toolbar-group" style="margin-bottom: 10px;">
+            <button type="button" id="edAddTextBtn" class="btn btn-soft btn-sm" data-i18n="edit.addText">+ Add Text</button>
+            <button type="button" id="edAddNameBtn" class="btn btn-secondary btn-sm" data-i18n="edit.addName">+ Add Name</button>
+            <button type="button" id="edAddDateBtn" class="btn btn-secondary btn-sm" data-i18n="edit.addDate">+ Add Date</button>
+          </div>
+
+          <div class="input-row">
+            <div class="control-group">
+              <label class="control-label" for="edOverlayPos" data-i18n="edit.position">Position</label>
+              <select id="edOverlayPos" class="select select-sm">
+                <option value="50,88" data-i18n="common.bottom">Bottom</option>
+                <option value="50,50" data-i18n="common.center">Center</option>
+                <option value="50,12" data-i18n="common.top">Top</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="edOverlayAlign" data-i18n="edit.align">Align</label>
+              <select id="edOverlayAlign" class="select select-sm">
+                <option value="center" data-i18n="common.center">Center</option>
+                <option value="left" data-i18n="common.left">Left</option>
+                <option value="right" data-i18n="common.right">Right</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span data-i18n="edit.overlayFontSize">Overlay Font Size</span>
+              <span class="control-value" id="edOverlaySizeLabel">34 px</span>
+            </div>
+            <input type="range" id="edOverlaySize" class="range" min="14" max="96" value="34">
+          </div>
+
+          <div class="toolbar-group" style="justify-content:space-between;">
+            <div class="toolbar-group">
+              <button type="button" id="edOverlayBold" class="chip"><strong>B</strong></button>
+              <button type="button" id="edOverlayItalic" class="chip"><em>I</em></button>
+            </div>
+            <input type="color" id="edOverlayColor" class="color-swatch" value="#ffffff">
+          </div>
+
+          <div id="edOverlayList" style="margin-top: 10px; display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <!-- Export -->
+        <div class="panel-section">
+          <div class="panel-heading"><span data-i18n="common.export">Export</span></div>
+          <div class="control-group">
+            <label class="control-label" for="edOutputName" data-i18n="common.filename">Filename</label>
+            <input type="text" id="edOutputName" class="input input-sm" value="edited-image">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="edOutputFormat" data-i18n="common.format">Format</label>
+            <select id="edOutputFormat" class="select select-sm">
+              <option value="image/png">PNG</option>
+              <option value="image/jpeg">JPG / JPEG</option>
+              <option value="image/webp">WEBP</option>
+            </select>
+          </div>
+          <button type="button" id="edDownloadBtn" class="btn btn-primary" style="width:100%;" data-i18n="edit.dlBtn">Download Edited Image</button>
+        </div>
+      </aside>
+
+      <section class="stage-panel">
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <button type="button" id="edUndoBtn" class="btn btn-secondary btn-sm" disabled data-i18n="common.undo">Undo</button>
+            <button type="button" id="edRedoBtn" class="btn btn-secondary btn-sm" disabled data-i18n="common.redo">Redo</button>
+            <button type="button" id="edResetBtn" class="btn btn-ghost btn-sm" data-i18n="edit.resetEditing">Reset Editing</button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" id="edReplaceBtn" class="btn btn-secondary btn-sm" data-i18n="edit.replaceBtn">Replace Image</button>
+            <button type="button" id="edRemoveBtn" class="btn btn-danger btn-sm" data-i18n="edit.removeBtn">Remove Image</button>
+          </div>
+        </div>
+
+        <div class="canvas-viewport checkerboard">
+          <canvas id="edPreviewCanvas" style="max-height: 540px;"></canvas>
+        </div>
+        <small class="text-muted" style="display:block; margin-top:10px;" data-i18n="edit.previewHint">
+          Live preview updates automatically. Drag directly on canvas to reposition the most recently added text overlay.
+        </small>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="brand"><span class="brand-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 14l2-2 4 4"/><circle cx="9.5" cy="9.5" r="1.5"/></svg></span><span>PixShrink</span></a>
+          <p class="footer-brand-desc" data-i18n="footer.desc">All-in-one client-side photo compression, passport photo preparation, image editing, and PDF toolkit.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-i18n="nav.photoTools">Photo Tools</h4>
+          <ul class="footer-links">
+            <li><a href="compressor.html" data-i18n="tools.compressor.title">Photo Compressor</a></li>
+            <li><a href="passport.html" data-i18n="tools.passport.title">Passport Size Photo</a></li>
+            <li><a href="cropper.html" data-i18n="tools.cropper.title">Image Cropper</a></li>
+            <li><a href="editor.html" data-i18n="tools.editor.title">Image Editor</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-i18n="nav.pdfTools">PDF Tools</h4>
+          <ul class="footer-links">
+            <li><a href="pdf-editor.html" data-i18n="tools.pdfEditor.title">PDF Editor</a></li>
+            <li><a href="pdf-editor.html#compress" data-i18n="tools.pdfCompressor.title">PDF Compressor</a></li>
+            <li><a href="pdf-editor.html#merge" data-i18n="tools.pdfMerger.title">PDF Merger</a></li>
+            <li><a href="pdf-editor.html#split" data-i18n="tools.pdfSplitter.title">PDF Splitter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-i18n="nav.quickLinks">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav.aboutUs">About Us</a></li>
+            <li><a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">&copy; 2026 PixShrink. All processing runs locally in your browser.</span>
+        <span data-i18n="footer.builtWith">Built with HTML5 Canvas, PDF.js, pdf-lib &amp; JSZip</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="../js/preferences.js"></script>
+  <script defer src="../js/translations.js"></script>
+  <script defer src="../js/language.js"></script>
+  <script defer src="../js/theme.js"></script>
+  <script defer src="../js/core/utils.js"></script>
+  <script defer src="../js/core/ui.js"></script>
+  <script defer src="../js/core/dropzone.js"></script>
+  <script defer src="../js/core/history.js"></script>
+  <script defer src="../js/image/image-editor.js"></script>
+  <script defer src="../js/pages/editor-page.js"></script>
+</body>
+</html>
