@@ -1,6 +1,7 @@
 /* ==========================================================================
    PixShrink Activity History Store
    Lightweight metadata in localStorage, processed files in IndexedDB.
+
    Nothing is ever uploaded: every record is created locally by a real,
    completed tool operation on this device.
    ========================================================================== */
@@ -23,8 +24,11 @@
   // "../" when the current page already lives inside pages/.
   const TOOLS = {
     compressor: { label: 'Photo Compression', href: 'pages/compressor.html' },
-    passport: { label: 'Passport Photo Creation', href: 'pages/passport.html' },
+    passport: { la
+      bel: 'Passport Photo Creation', href: 'pages/passport.html' },
     cropper: { label: 'Image Cropping', href: 'pages/cropper.html' },
+
+  
     editor: { label: 'Image Editing', href: 'pages/editor.html' },
     pdfEditor: { label: 'PDF Editing', href: 'pages/pdf-editor.html' },
     pdfCompress: { label: 'PDF Compression', href: 'pages/pdf-editor.html#compress' },

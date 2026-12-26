@@ -60,10 +60,20 @@
     const mobileBtn = document.querySelector('[data-mobile-menu-btn]');
     const mobileNav = document.querySelector('[data-mobile-nav]');
     if (mobileBtn && mobileNav) {
-      mobileBtn.addEventListener('click', () => {
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const isOpen = mobileNav.classList.toggle('open');
         mobileBtn.setAttribute('aria-expanded', String(isOpen));
-        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      document.addEventListener('click', (e) => {
+        if (mobileNav.classList.contains('open') && !mobileNav.contains(e.target) && !mobileBtn.contains(e.target)) {
+          closeMobileNav();
+        }
+      });
+
+      mobileNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMobileNav);
       });
     }
   }
@@ -74,7 +84,6 @@
     if (mobileNav && mobileNav.classList.contains('open')) {
       mobileNav.classList.remove('open');
       if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
     }
   }
 
